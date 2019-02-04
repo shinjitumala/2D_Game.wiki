@@ -53,7 +53,7 @@ add_executable(2D_Game
         main.cpp)
 include_directories( ${GLFW_INCLUDE_DIRS} ${OPENGL_INCLUDE_DIRS}  ${GLEW_INCLUDE_DIRS} )
 
-target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRARY} )
+target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRARIES} )
 ```
 
 また、main.cppの`include`で
