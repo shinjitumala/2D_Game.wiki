@@ -2,6 +2,7 @@ Welcome to the 2D_Game wiki!
 
 # 開発環境
 
+- Language : C++
 - IDE : CLion 2018
 - Build : CMake 3.12
 - OS : macOS Mojave & Windows 10
@@ -43,6 +44,19 @@ target_link_libraries(2D_Game ${OPENGL_LIBRARIES} ${GLUT_LIBRARY} )
 #include <GLUT/GLUT.h>
 //#include <GL/gl.h>
 //#include <GL/glut.h>
+```
+
+とする．
+### 参考ページ
+[MacユーザーのためのOpenGL始めかた](https://qiita.com/totepo18/items/b2a6bdb8054f8c9a1cbe)
+
+## Windows 10 の場合
+また、main.cppの`include`で
+```c++:main.cpp
+//#include <OpenGL/OpenGL.h>
+//#include <GLUT/GLUT.h>
+#include <GL/gl.h>
+#include <GL/glut.h>
 ```
 
 とする．
