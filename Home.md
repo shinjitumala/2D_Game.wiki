@@ -1,31 +1,48 @@
 Welcome to the 2D_Game wiki!
-# 覚書き
-##  OpenGL & GLUT の主な関数
-- **`void glutInit(int *argcp, char **argv);`**
-GLUT および OpenGL 環境を初期化.引数には main の引数をそのまま渡す.この関数によって引数の内容が変更される.プログラム自身で処理すべき引数があるときは, この後で処理する.
 
-- **`void glutInitWindowSize(int width, int height);`**
-ウィンドウサイズの初期値の設定．この関数が呼ばれた後に作られるウィンドウのウィンドウサイズを決める.
-この関数を使用しなかった場合、デフォルトの初期値(300px x 300px)でウィンドウが作られる.
+# 開発環境
 
-- **`void glutReshapeWindow(int width, int height);`**
-カレントウィンドウのウィンドウサイズを変更する.
+- IDE : CLion 2018
+- Build : CMake 3.12
+- OS : macOS Mojave & Windows 10
+- Library : OpenGL, GLUT, OpenAL
 
-- **`void glutFullScreen(void);`**
-ウィンドウサイズを全画面表示に変更する．
+# 導入
+## macOS Mojave 10.14.2 の場合
+Terminalで  
+```
+brew install glm
+``` 
+HomebrewからOpenGLとGLUTをインストール後  
+```
+git clone https://github.com/shinjitumala/2D_Game.git
+```  
+でcloneし、CLionでimportする.
 
-- **`void glutInitDisplayMode(unsigned int mode);`**
-ディスプレイの表示モードを設定する. mode に GLUT_RGBA を指定した場合は, 色の指定を RGB (赤緑青, 光の三原色) で行えるようにする. 他にインデックスカラーモード (GLUT_INDEX) も指定できる. 後者はうまく使えば効率の良い表示が行えるが, それなりに面倒なので, ここではお任せで使える RGBA モードを使う.
+CMakeLists.txtは以下
 
-- **`int glutCreateWindow(char *name);`**
-ウィンドウを開く. 引数 name はそのウィンドウの名前の文字列で, タイトルバーなどに表示される. 以降の OpenGL による図形の描画等は, 開いたウィンドウに対して行われる. なお, 戻り値は開いたウィンドウの識別子.
+```txt:CMakeLists.txt
+cmake_minimum_required(VERSION 3.12)
+project(2D_Game)
 
-- **`void glutDisplayFunc(void (*func)(void));`**
-引数 func は開いたウィンドウ内に描画する関数へのポインタ. ウィンドウが開かれたり, 他のウィンドウによって隠されたウィンドウが再び現れたりして, ウィンドウを再描画する必要があるときに, この関数が実行される. したがって, この関数内で図形表示を行う.
+set(CMAKE_CXX_STANDARD 14)
 
-- **`void glutMainLoop(void);`**
-無限ループ. この関数を呼び出すことで, プログラムはイベントの待ち受け状態になる.
+find_package(GLUT  REQUIRED)
+find_package(OpenGL  REQUIRED)
 
-### 参考ページ
-[GLUTによる「手抜き」OpenGL入門](https://tokoik.github.io/opengl/libglut.html),
-[GLUTでのウィンドウサイズ制御](https://plaza.rakuten.co.jp/wasserblau/diary/200610220000/)
+add_executable(2D_Game
+        main.cpp)
+include_directories( ${OPENGL_INCLUDE_DIRS}  ${GLUT_INCLUDE_DIRS} )
+
+target_link_libraries(2D_Game ${OPENGL_LIBRARIES} ${GLUT_LIBRARY} )
+```
+
+また、main.cppの`include`で
+```c++:main.cpp
+#include <OpenGL/OpenGL.h>
+#include <GLUT/GLUT.h>
+//#include <GL/gl.h>
+//#include <GL/glut.h>
+```
+
+とする．
