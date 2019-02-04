@@ -56,25 +56,7 @@ include_directories( ${GLFW_INCLUDE_DIRS} ${OPENGL_INCLUDE_DIRS}  ${GLEW_INCLUDE
 target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRARIES} )
 ```
 
-また、main.cppの`include`で
-```c++:main.cpp
-#include <OpenGL/OpenGL.h>
-#include <GLFW/glfw3.h>
-//#include <GL/gl.h>
-//#include <GL/glut.h>
-```
-
-とする．
 ### 参考ページ
 [MacユーザーのためのOpenGL始めかた](https://qiita.com/totepo18/items/b2a6bdb8054f8c9a1cbe)
 
 ## Windows 10 の場合
-また、main.cppの`include`で
-```c++:main.cpp
-//#include <OpenGL/OpenGL.h>
-//#include <GLUT/GLUT.h>
-#include <GL/gl.h>
-#include <GL/glut.h>
-```
-
-とする．
