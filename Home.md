@@ -60,3 +60,8 @@ target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRA
 [MacユーザーのためのOpenGL始めかた](https://qiita.com/totepo18/items/b2a6bdb8054f8c9a1cbe)
 
 ## Windows 10 の場合
+
+FindGLFW.cmakeはmacOSの場合と同様に作る．
+
+### 参考ページ
+[GLFWを導入する](http://www.cho-design-lab.com/2015/04/21/intro_glfw/)
