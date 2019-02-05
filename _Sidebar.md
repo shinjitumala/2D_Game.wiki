@@ -18,6 +18,6 @@
 
 - [プログラマブルシェーダとは]()
 
-- []()
+- [画像の生成の仕組み](https://github.com/shinjitumala/2D_Game/wiki/NOTE-Shader#%E7%94%BB%E5%83%8F%E3%81%AE%E7%94%9F%E6%88%90)
 
 - []()
