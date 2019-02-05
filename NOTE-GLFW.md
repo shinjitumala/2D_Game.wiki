@@ -38,6 +38,10 @@ OpenGLの処理対象とするウィンドウのハンドル．
 
 - **`void glfwTerminate(void)`** : GLFWの終了処理を行う．`glfwInit()`関数でGLFWの初期化に成功した場合は、プログラムを終了する前に、この関数を実行する必要がある．この関数はGLFWで作成した全てのウィンドウを閉じ、確保した全てのリソースを解放して、プログラムの状態を`glfwInit()`関数で初期化する前に戻す．この後にGLFWの機能を使用するには、再度`glfwInit()`関数を実行しなければならない．
 
+- **`void   glfwWindowHint(int hint, int value)`** : この後に`glfwCreateWindow()`関数によって作成するウィンドウの特性を設定する([詳細](https://www.glfw.org/docs/latest/group__window.html#ga7d9c8c62384b1e2821c4dc48952d2033))．デフォルトの設定に戻すには`glfwDefaultWindowHints()`を呼び出す．
+
+- **`void glfwSwapInterval(int interval)`** : ダブルバッファリングにおける、カラーバッファの入れ替えのタイミングを指定する．引数`interval`はカラーバッファを入れ替える際に待つディスプレイの垂直同期タイミング(V-Sync)の最小回数．通常は1．
+
 ## OpenGL 4.2 のデータ型
 |OpenGLのデータ型|最小ビット数|C/C++のデータ型|説明|
 |:-------------|:--------:|:------------|:--:|
