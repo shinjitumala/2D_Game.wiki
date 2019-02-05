@@ -7,4 +7,6 @@
 
 # GLFW
 
-[主な関数](https://github.com/shinjitumala/2D_Game/wiki/#)
+- [主な関数](https://github.com/shinjitumala/2D_Game/wiki/NOTE-GLFW#glfw%E3%81%AE%E4%B8%BB%E3%81%AA%E9%96%A2%E6%95%B0)
+
+- [OpenGLのデータ型](https://github.com/shinjitumala/2D_Game/wiki/NOTE-GLFW#)
