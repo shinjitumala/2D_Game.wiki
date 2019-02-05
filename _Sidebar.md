@@ -20,4 +20,7 @@
 
 - [画像の生成の仕組み](https://github.com/shinjitumala/2D_Game/wiki/NOTE-Shader#%E7%94%BB%E5%83%8F%E3%81%AE%E7%94%9F%E6%88%90)
 
-- []()
+- [シェーダプログラミング](https://github.com/shinjitumala/2D_Game/wiki/NOTE-Shader#%E3%82%B7%E3%82%A7%E3%83%BC%E3%83%80%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0)
+  - 作業手順
+
+  - シェーダプログラムのソースコード
