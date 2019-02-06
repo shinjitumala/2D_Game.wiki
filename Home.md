@@ -61,7 +61,60 @@ target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRA
 
 ## Windows 10 の場合
 
-FindGLFW.cmakeはmacOSの場合と同様に作る．
+- ### GLFWのインストール
+
+[GLFWのダウンロードページ](https://www.glfw.org/download.html)からWindows版をダウンロードし、  
+そこの`include/GLFW`フォルダを`C:MinGW/include`にコピーし、  
+`lib-mingw`の中にある`.a`ファイル(静的ライブラリ libglfw3.a libglfw3dll.a)を`C:MinGW/lib`にコピーし、  
+`.dll`ファイル(glfw3.dll)を`C:MinGW/bin`にコピーする．  
+
+FindGLFW.cmakeはmacOSの場合と同様に作る．追加場所は`C:/Program Files/JetBrains/CLion 2018.3.4/bin/cmake/win/share/cmake-3.13/Modules`だが、管理者権限が必要なのでコマンドプロンプトかPowerShellを管理者として実行し(以下はPowerShellの例)、
+```
+PS C:\Program Files\JetBrains\CLion 2018.3.4\bin\cmake\win\share\cmake-3.13\Modules> new-item FindGLFW.cmake -type file
+```
+その後、メモ帳などを管理者として実行し、上のファイルを編集すればよい． 
+ 
+しかし、Microsoft Visual Studio C++の分岐でERRORが出るので、`if(WIN32)`の中身は以下に変更する（今回はMicrosoft Visual Studio C++を用いないのでその部分の分岐を消す）．
+```
+if (MINGW)
+        if (CMAKE_CL_64)
+            find_library (GLFW_LIBRARIES
+                NAMES
+                    glfw3
+                PATHS
+                    "${GLFW_ROOT}/lib"
+                    "${GLFW_ROOT}/lib-mingw-w64"
+                DOCS
+                    "The GLFW library"
+            )
+        else ()
+            find_library (GLFW_LIBRARIES
+                NAMES
+                    glfw3
+                PATHS
+                    "${GLFW_ROOT}/lib"
+                    "${GLFW_ROOT}/lib-mingw"
+                DOCS
+                    "The GLFW library"
+            )
+        endif ()
+     else()
+        find_library (GLFW_LIBRARIES
+            NAMES
+                glfw3
+            PATHS
+                "${GLFW_ROOT}/lib"
+            DOCS
+                "The GLFW library"
+        )
+    endif()
+```
+
+- ### GLEWのインストール
+
+現在調査中……
+
+おそらく、静的ライブラリ(.a)がもともと用意されておらず、動的ライブラリ(.dll)しかないのでそれをどうにかすれば導入できる．
 
 ### 参考ページ
 [GLFWを導入する](http://www.cho-design-lab.com/2015/04/21/intro_glfw/)
