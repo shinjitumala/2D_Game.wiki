@@ -61,11 +61,16 @@ target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRA
 
 ## Windows 10 の場合
 
-現在CMakeでのビルドでGLEWの導入方法がよくわかっていないので、Visual Studio 2017を用いたMSVCでのビルドを推奨する．
+現在CMake(on CLion)でのビルドでGLEWの導入方法がよくわかっていないので、Visual Studio 2017を用いたMSVCでのビルドを推奨する．
+
+- ## **Visual Studio 2017**
 
 [Visual Studio 2017でのGLFWとGLEWのセットアップ方法(英語だが動画なので非常にわかりやすい)](https://www.youtube.com/watch?v=gCkcP0GcCe0)
 
-- ### GLFWのインストール
+ただし、プロジェクトのプロパティで追加ライブラリをいじるとき、動画では直打ちだがファイル選択(GUI)で行ったほうが良い．
+
+- ## **CLion(非推奨)**
+**1. GLFWのインストール**
 
 [GLFWのダウンロードページ](https://www.glfw.org/download.html)からWindows版をダウンロードし、  
 そこの`include/GLFW`フォルダを`C:MinGW/include`にコピーし、  
@@ -114,7 +119,7 @@ if (MINGW)
     endif()
 ```
 
-- ### GLEWのインストール
+**2. GLEWのインストール**
 
 現在調査中……
 
