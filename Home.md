@@ -114,7 +114,10 @@ if (MINGW)
 
 現在調査中……
 
-おそらく、静的ライブラリ(.a)がもともと用意されておらず、動的ライブラリ(.dll)しかないのでそれをどうにかすれば導入できる．
+おそらく、MinGW用がもともと用意されておらず、MVSC用しかないのでどうにかGLEWをMinGW用にビルドすれば導入できる．  
+それっぽいのにたどり着いたのでリンクを貼る．
+
+https://stackoverflow.com/questions/6005076/building-glew-on-windows-with-mingw
 
 ### 参考ページ
 [GLFWを導入する](http://www.cho-design-lab.com/2015/04/21/intro_glfw/)
