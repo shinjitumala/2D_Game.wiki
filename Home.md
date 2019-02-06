@@ -3,8 +3,8 @@ Welcome to the 2D_Game wiki!
 # 開発環境
 
 - Language : C++
-- IDE : CLion 2018
-- Build : CMake 3.12
+- IDE : CLion 2018 or Visual Studio 2017
+- Build : CMake 3.12 or MSVC 15
 - OS : macOS Mojave & Windows 10
 - Library : OpenGL, GLFW, GLEW, OpenAL, SDL(検討中)
 
@@ -60,6 +60,10 @@ target_link_libraries(2D_Game ${GLFW_LIBRARIES} ${OPENGL_LIBRARIES} ${GLEW_LIBRA
 [MacユーザーのためのOpenGL始めかた](https://qiita.com/totepo18/items/b2a6bdb8054f8c9a1cbe)
 
 ## Windows 10 の場合
+
+現在CMakeでのビルドでGLEWの導入方法がよくわかっていないので、Visual Studio 2017を用いたMSVCでのビルドを推奨する．
+
+[Visual Studio 2017でのGLFWとGLEWのセットアップ方法(英語だが動画なので非常にわかりやすい)](https://www.youtube.com/watch?v=gCkcP0GcCe0)
 
 - ### GLFWのインストール
 
