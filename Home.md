@@ -6,7 +6,7 @@ Welcome to the 2D_Game wiki!
 - IDE : CLion 2018
 - Build : CMake 3.12
 - OS : macOS Mojave & Windows 10
-- Library : OpenGL, GLFW, GLEW, OpenAL
+- Library : OpenGL, GLFW, GLEW, OpenAL, SDL(検討中)
 
 # 導入
 ## macOS Mojave 10.14.2 の場合
@@ -118,6 +118,8 @@ if (MINGW)
 それっぽいのにたどり着いたのでリンクを貼る．
 
 https://stackoverflow.com/questions/6005076/building-glew-on-windows-with-mingw
+
+導入できなければ、GLFW&SDLでの開発を検討．
 
 ### 参考ページ
 [GLFWを導入する](http://www.cho-design-lab.com/2015/04/21/intro_glfw/)
